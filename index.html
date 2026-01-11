@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Magic Prank 😜</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle, #1a0033, #000);
+  color: #fff;
+  text-align: center;
+}
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 20px;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+.page.active { display: flex; }
+input {
+  padding: 15px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  width: 80%;
+  max-width: 300px;
+}
+button {
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(45deg, #ff4dd2, #ff9933);
+  color: #000;
+}
+video {
+  width: 260px;
+  height: 350px;
+  border-radius: 20px;
+  border: 4px solid #ff66cc;
+  box-shadow: 0 0 20px #ff66cc;
+}
+img {
+  width: 260px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px gold;
+}
+.loader {
+  margin-top: 20px;
+  animation: blink 1s infinite;
+}
+@keyframes blink {
+  0% {opacity: 1;}
+  50% {opacity: 0.3;}
+  100% {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- STEP 1 -->
+<div class="page active" id="page1">
+  <h2>✨ Jadoo Website ✨</h2>
+  <input type="text" placeholder="Apna naam likhiye" id="nameInput"/>
+  <button onclick="goToCamera()">Aage Dekhiye ✨</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="page" id="page2">
+  <h3>Bas ek second 😇<br>Jadoo ke liye camera chahiye 📷✨</h3>
+  <video id="video" autoplay muted playsinline></video>
+  <div class="loader">Chehra scan ho raha hai… 😳✨</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="page" id="page3">
+  <h2>100% Match Mil Gaya 😂🔥</h2>
+  <img id="resultImage" src="" alt="Result"/>
+  <p id="caption" style="margin-top:15px;font-size:18px;"></p>
+  <button onclick="location.reload()">Dobara Try Karein 🔁</button>
+</div>
+
+<script>
+const captions = [
+  "Itni masoom shakal… camera bhi confuse ho gaya 🥹",
+  "Science kehti hai… Tum Dil Jeetne wali ho ❤️",
+  "Match Confirmed 😎: Attitude – International Level",
+  "Camera bola: ‘Bas kar pagli rulayegi kya’ 😂",
+  "Bollywood + Cricket = Tum 😆",
+  "Cutness level officially dangerous 💕"
+];
+
+// You can replace these with real image URLs later
+const images = [
+  "https://via.placeholder.com/300x400?text=Bollywood+Celebrity",
+  "https://via.placeholder.com/300x400?text=Cute+Animal",
+  "https://via.placeholder.com/300x400?text=Indian+Cricketer"
+];
+
+function goToCamera() {
+  document.getElementById("page1").classList.remove("active");
+  document.getElementById("page2").classList.add("active");
+
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
+    .then(stream => {
+      document.getElementById("video").srcObject = stream;
+      setTimeout(showResult, 3500);
+    })
+    .catch(() => {
+      document.querySelector(".loader").innerText =
+        "Arre 😅 bina camera ke jadoo kaam nahi karega";
+    });
+}
+
+function showResult() {
+  document.getElementById("page2").classList.remove("active");
+  document.getElementById("page3").classList.add("active");
+
+  const img = images[Math.floor(Math.random() * images.length)];
+  const cap = captions[Math.floor(Math.random() * captions.length)];
+
+  document.getElementById("resultImage").src = img;
+  document.getElementById("caption").innerText = cap;
+}
+</script>
+
+</body>
+</html>
